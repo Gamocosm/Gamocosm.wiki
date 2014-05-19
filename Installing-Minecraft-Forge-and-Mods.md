@@ -1,4 +1,4 @@
-By default Gamocosm installs the latest version of vanilla Minecraft for you. Because Gamocosm and Digital Ocean give you full access to your servers, running a different version of Minecraft is easy! Before we start, make sure you can [FTP][1] or [SSH][2].
+By default Gamocosm installs the latest version of vanilla Minecraft for you. Because Gamocosm and Digital Ocean give you full access to your servers, running a Forge server with mods is easy! Before we start, make sure you can [FTP][1] or [SSH][2].
 
 Note: Your home folder is `/home/mcuser`. This is sometimes abbreviated as a tilda (`~`). Your Minecraft folder is in `~/minecraft`.
 
@@ -26,7 +26,7 @@ Note: You should always back up your world before making changes
 1. Rename the Forge jar to `minecraft_server-run.jar`
 1. Resume your server
 
-## Uploading mods
+## Installing mods
 1. Pause your server
 1. Connect to your server
 1. In your Minecraft folder, create a `mods` folder if it doesn't already exist
