@@ -9,11 +9,19 @@ On Windows, you need to download an SSH client. We recommend [PuTTY][1]. Downloa
 ## Connecting
 Your credentials, such as the user, host/ip address, port, and password are specified under the "FTP and SSH Access" tab on Gamocosm.
 
+Note: your home directory is `/home/mcuser`. This is sometimes abbreviated as a tilda (`~`).
+
 In your terminal, run `ssh -oStrictHostKeyChecking=no -oUserKnownHostsFile=/dev/null <user>@<host>`. If you leave out the two "-o" flags, SSH will ask you about a fingerprint. Type "yes" to continue, and SSH will save the fingerprint. If you restart your server, it will have another fingerprint, and you will have to remove the saved fingerprint from `~/.ssh/known_hosts` to continue. You can do this manually or run `sed -i "/<ip address>/d" ~/.ssh/known_hosts`. It is up to you which way you do it.
 
 On Windows, start PuTTY and enter the host and port. Connect and PuTTY will also say something about fingerprints. Choose "yes", and enter the user, and password. The next time you connect after restarting your server, PuTTY will tell you that the fingerprint has changed; choose "yes" - this is expected.
 
 If your server IP address changes, you may not get a warning about a changed fingerprint (although the SSH client will tell you about accepting a new fingerprint), because you are connecting to a new IP.
+
+## Important notes
+- Do not rename/delete the "minecraft" folder
+- Avoid changing files outside of your home directory. You may break components Gamocosm relies on to automate your server
+- You should pause your server before editing files
+- You are given sudo access, but again, please be careful what you do or you may break the server setup. You shouldn't need to change anything outside of the "minecraft" folder. Gamocosm is all open source, so you can see exactly how it works, and figure out what you can do.
 
 ## About SSH Fingerprints
 SSH uses public and private key cryptography for secure data communication. A fingerprint is a short sequence of bytes used to verify a longer public key. When you stop your server, Gamocosm has to save it and destroy it. When you start a server, Gamocosm restores your server from the backup. However, the server will have a new fingerprint. That is why SSH clients will complain about the server having a different fingerprint.
