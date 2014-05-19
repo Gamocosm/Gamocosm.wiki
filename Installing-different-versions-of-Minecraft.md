@@ -1,5 +1,8 @@
-# Installing different versions of Minecraft
 By default Gamocosm installs the latest version of vanilla Minecraft for you. Because Gamocosm and Digital Ocean give you full access to your servers, running a different version of Minecraft is easy! Before we start, make sure you can [FTP][1] or [SSH][2].
+
+Note: Your home folder is `/home/mcuser`. This is sometimes abbreviated as a tilda (`~`). Your Minecraft folder is in `~/minecraft`.
+
+Note: You should always back up your world before making changes.
 
 ## Instructions
 1. Pause your server
