@@ -30,6 +30,11 @@ All that matters is that the jar file to start is named `minecraft_server-run.ja
 
 ## Example: Bukkit
 Simply upload the server jar and rename it to `minecraft_server-run.jar` (this is no different from vanilla Minecraft/the instructions above).
+Place plugins in a `plugins` folder (create it if it doesn't exist)
+
+Currently, there's all this legal stuff going on with Bukkit.
+There are other projects that implement the Bukkit API, such as [Glowstone][6].
+Using other servers is no different; simply rename the server jar to `minecraft_server-run.jar`
 
 ## Example: Minecraft Forge
 First, you should read the installation instructions in the [Forge Wiki][5].
@@ -53,3 +58,4 @@ Gamocosm will run this shell script to start your server.
 [3]: https://github.com/Gamocosm/minecraft-server_wrapper
 [4]: http://files.minecraftforge.net/
 [5]: http://www.minecraftforge.net/wiki/Installation/Universal
+[6]: http://www.glowstone.net
