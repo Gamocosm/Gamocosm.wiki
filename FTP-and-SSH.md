@@ -9,6 +9,13 @@ SSH is a protocol that gives users remote shell access to a computer. Although M
 FTP is probably easier to use for people less familiar with servers and Linux, but arguably all server administrators should know how to SSH.
 It's easy to pick up if you're willing, and once you're good with it SSH can be much quicker (you have more control and flexibility)!
 
+# Change your password!
+
+- SSH into your server
+- Run `passwd`
+- Enter your old and new password into the prompt
+- Exit (run `exit`)
+
 # Notes
 
 - Your home folder is `/home/mcuser`. This is sometimes abbreviated as a tilda (`~`)
