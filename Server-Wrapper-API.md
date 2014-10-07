@@ -44,7 +44,7 @@ Returns the current wrapper version number
 ```
 
 ### /file
-Returns the contents of a file on the system.  For security reasons, the file location will be relative to the working directory of the server wrapper.
+Returns the contents of a file on the system. If the path is a folder, it will be zipped and returned as binary data.  For security reasons, the file location will be relative to the working directory of the server wrapper.
 
 __URI Query Options__
 *   __path__= `/path/to/file`
@@ -58,7 +58,8 @@ __URI Query Options__
 Returns the file contents
 ```javascript
 {
-    "contents" : "..."
+    "contents" : "...",
+    "binary" : true | false // True if the returned output is in binary form
 }
 ```
 
@@ -150,6 +151,10 @@ __URI Query Options__
     -   Optional
     -   Defaults to `false`.
     -   If `true`, interprets file contents in base64, writes the file contents in binary
+*   __unzip__= `true` | `false`
+    -   Optional
+    -   Defaults to `false`
+    -   If `true`, the uploaded file will be unzipped in place.
 
 Returns the path of the file and the new size in bytes.
 ```javascript
