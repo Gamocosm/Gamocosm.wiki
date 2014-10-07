@@ -22,7 +22,6 @@ The response payload is the basic object that all API Calls must return.  If the
 {
     "version" : 1,  // The Server Wrapper API Major version
     "errors" : [],  // An array of any error messages
-    "success" : true | false,
     "data" : {
         // Anything specific to the API call is encapsulated here
     }
@@ -60,6 +59,19 @@ Returns the file contents
 ```javascript
 {
     "contents" : "..."
+}
+```
+
+### /ls
+*   __path__= `/path/to/file`
+    -   Required
+    -   Path is always relative, even if leading `/` is included
+
+Returns an array of files & folders in the given path
+```javascript
+{
+    "files" : [],
+    "folders" : []
 }
 ```
 
@@ -137,7 +149,7 @@ __URI Query Options__
 *   __binary__= `true` | `false`
     -   Optional
     -   Defaults to `false`.
-    -   If `true`, writes the file contents in base64
+    -   If `true`, interprets file contents in base64, writes the file contents in binary
 
 Returns the path of the file and the new size in bytes.
 ```javascript
@@ -149,9 +161,6 @@ Returns the path of the file and the new size in bytes.
 
 [DELETE]
 --------
-### /
-Issuing delete to the root will stop the server and prepare it for deletion. Returns just a base successful message with an empty data field. 
-
 ### /file
 Deletes a file on the system.  For security reasons, the file location will be relative to the working directory of the server wrapper.
 
