@@ -1,3 +1,161 @@
-The Server Wrapper API documentation will live here once we get some basics worked out.  As things become finalized they will be added here replacing this message.
+This standardizes server application deployment and management.  The following API will be implemented in Python. Feel free to write other implementations, just let us know and we will make sure your library is added to the list.
 
-This is just a placeholder.
+Known Implementations
+---------------------
+None currently. We will have one in development shortly :)
+
+API Documentation
+=================
+This API is how Gamocosm communicates to the servers it manages.  It is still being defined so if you have any good ideas / input they are very welcome!
+
+Basic Points
+------------
+*   The API is [RESTful](http://en.wikipedia.org/wiki/Representational_state_transfer)
+*   The API is [UTF-8 Encoded](http://www.utf-8.com/)
+*   All API calls return [JSON Objects](http://json.org/)
+
+### Response Payload
+The response payload is the basic object that all API Calls must return.  If they do not return an object of this form the request will be invalid and fail.  All fields are required.
+```javascript
+{
+    "version" : 1,  // The Server Wrapper API Major version
+    "errors" : [],  // An array of any error messages
+    "success" : true | false,
+    "data" : {
+        // Anything specific to the API call is encapsulated here
+    }
+}
+```
+
+For the sake of simplicity all of the following documentation will only show contents of the `"data"` object.
+
+[GET]
+-----
+### /ping
+Returns just a base successful message with an empty data field.
+
+### /version
+Returns the current wrapper version number
+```javascript
+{
+    "version" : 1
+}
+```
+
+### /file
+Returns the contents of a file on the system.  For security reasons, the file location will be relative to the working directory of the server wrapper.
+
+__URI Query Options__
+*   __path__= `/path/to/file`
+    -   Required
+    -   Path is always relative, even if leading `/` is included
+*   __binary__= `true` | `false`
+    -   Optional
+    -   Defaults to `false`.
+    -   If `true`, returns the file contents in base64
+
+Returns the file contents
+```javascript
+{
+    "contents" : "..."
+}
+```
+
+### /actions
+Returns a JSON object of other API calls in the form:
+```javascript
+{
+    "action_name" : {
+        "name" : "Display Name for Action",
+        "description" : "Descriptive text for action",
+        "method" : "GET" | "POST" | "PUT" | "DELETE",
+        "options" : [
+            "option_1" : {
+                "name" : "Display Name for Option"
+                "type" : "string" | "boolean" | "integer",
+                "required" : true | false,
+                "default" : "default value"
+            }
+        ]
+    }
+}
+```
+
+Where `action_name` is the URI location __/action_name__.
+
+### /pid
+Checks if the process the wrapper is managing is still running.  Returns a pid and a return code.  The return code is 0 for success.
+```javascript
+{
+    "pid" : 1234,
+    "return_code" : 0
+}
+```
+
+[POST]
+------
+### /start
+Starts the server program that is being managed. Returns a pid and a return code.  The return code is 0 for success.
+```javascript
+{
+    "pid" : 1234,
+    "return_code" : 0
+}
+```
+
+### /stop
+Stopps the server program that is being managed. Returns a return code.  The return code is 0 for success.
+```javascript
+{
+    "return_code" : 0
+}
+```
+
+### /restart
+Restarts the server program that is being managed. Returns a pid and a return code.  The return code is 0 for success.
+```javascript
+{
+    "pid" : 1234,
+    "return_code" : 0
+}
+```
+
+### /update
+Updates the server wrapper. Returns just a base successful message with an empty data field.
+
+[PUT]
+-----
+### /file
+Writes the body payload to a file on the system.  For security reasons, the file location will be relative to the working directory of the server wrapper.
+
+__URI Query Options__
+*   __path__= `/path/to/file`
+    -   Required
+    -   Path is always relative, even if leading `/` is included
+*   __binary__= `true` | `false`
+    -   Optional
+    -   Defaults to `false`.
+    -   If `true`, writes the file contents in base64
+
+Returns the path of the file and the new size in bytes.
+```javascript
+{
+    "path" : "/path/to/file"
+    "size" : 1234
+}
+```
+
+[DELETE]
+--------
+### /
+Issuing delete to the root will stop the server and prepare it for deletion. Returns just a base successful message with an empty data field. 
+
+### /file
+Deletes a file on the system.  For security reasons, the file location will be relative to the working directory of the server wrapper.
+
+__URI Query Options__
+*   __path__= `/path/to/file`
+    -   Required
+    -   Path is always relative, even if leading `/` is included
+
+Returns just a base successful message with an empty data field. 
