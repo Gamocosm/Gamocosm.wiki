@@ -1,5 +1,7 @@
 This standardizes server application deployment and management.  The following API will be implemented in Python. Feel free to write other implementations, just let us know and we will make sure your library is added to the list.
 
+__This is *NOT* ready for use.  The API spec is still very much in flux and is being worked on.  This message will be deleted once the spec is complete and development has started on the Python library__
+
 Known Implementations
 ---------------------
 None currently. We will have one in development shortly :)
