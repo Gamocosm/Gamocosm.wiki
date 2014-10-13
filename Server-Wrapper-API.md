@@ -16,7 +16,7 @@ Basic Points
 *   The API is [UTF-8 Encoded](http://www.utf-8.com/)
 *   All API calls return [JSON Objects](http://json.org/)
 
-All API calls will be issued to the root of the server which is being managed.  For example, if a game server running at IP 10.0.0.100 then all the following API calls will be issued to 10.0.0.100/foo
+All API calls will be issued to the root of the server which is being managed.  For example, if a server application is running at IP `10.0.0.100`then all the following API calls will be issued to `10.0.0.100/foo`
 
 ### Response Payload
 The response payload is the basic object that all API Calls must return.  If they do not return an object of this form the request will be invalid and fail.  All fields are required.
@@ -32,23 +32,70 @@ The response payload is the basic object that all API Calls must return.  If the
 
 For the sake of simplicity all of the following documentation will only show contents of the `"data"` object.
 
+The following is an example api documentation specification that should be copied when adding new api calls.
+
+/example
+--------
+Describe the basic function of the API call in a few sentenses.
+
+#### URI Query Options 
+*   __Option1__=`example data`
+    -   Required (only if it is absolutely required)
+    -   Other Notes
+Or None. if there are no options
+
+#### POST Parameters
+*   __Option1__: `example data`
+    -   Required (only if it is absolutely required)
+    -   Other Notes
+Or None. if there are no options
+
+#### Return Data
+```javascript
+{
+    // example of "data" JSON object that the call returns
+}
+```
+
 [GET]
+=====
+/ping
 -----
-### /ping
 Returns just a base successful message with an empty data field.
 
-### /version
-Returns the current wrapper version number
+#### URI Query Options 
+None.
+
+#### POST Parameters
+None.
+
+#### Return Data
+```javascript
+{ }
+```
+
+/version
+--------
+Returns the current wrapper version number.
+
+#### URI Query Options 
+None.
+
+#### POST Parameters
+None.
+
+#### Return Data
 ```javascript
 {
     "version" : 1
 }
 ```
 
-### /file
+/file
+-----
 Returns the contents of a file on the system. If the path is a folder, it will be zipped and returned as binary data.  For security reasons, the file location will be relative to the working directory of the server wrapper.
 
-__URI Query Options__
+#### URI Query Options                             
 *   __path__= `/path/to/file`
     -   Required
     -   Path is always relative, even if leading `/` is included
@@ -57,7 +104,10 @@ __URI Query Options__
     -   Defaults to `false`.
     -   If `true`, returns the file contents in base64
 
-Returns the file contents
+#### POST Parameters
+None.
+
+#### Return Data
 ```javascript
 {
     "contents" : "...",
@@ -65,12 +115,19 @@ Returns the file contents
 }
 ```
 
-### /ls
+/ls
+---
+Returns an array of files & folders in the given path
+
+#### URI Query Options 
 *   __path__= `/path/to/file`
     -   Required
     -   Path is always relative, even if leading `/` is included
 
-Returns an array of files & folders in the given path
+#### POST Parameters
+None.
+
+#### Return Data
 ```javascript
 {
     "files" : [],
@@ -78,8 +135,18 @@ Returns an array of files & folders in the given path
 }
 ```
 
-### /actions
-Returns a JSON object of other API calls in the form:
+/actions
+--------
+Returns a JSON object of other API calls.
+
+#### URI Query Options 
+None.
+
+#### POST Parameters
+None.
+
+#### Return Data
+`action_name` is the URI location __/action_name__.
 ```javascript
 {
     "action_name" : {
@@ -98,10 +165,17 @@ Returns a JSON object of other API calls in the form:
 }
 ```
 
-Where `action_name` is the URI location __/action_name__.
-
-### /pid
+/pid
+----
 Checks if the process the wrapper is managing is still running.  Returns a pid and a return code.  The return code is 0 for success.
+
+#### URI Query Options 
+None.
+
+#### POST Parameters
+None.
+
+#### Return Data
 ```javascript
 {
     "pid" : 1234,
@@ -110,9 +184,18 @@ Checks if the process the wrapper is managing is still running.  Returns a pid a
 ```
 
 [POST]
+======
+/start
 ------
-### /start
 Starts the server program that is being managed. Returns a pid and a return code.  The return code is 0 for success.
+
+#### URI Query Options 
+None.
+
+#### POST Parameters
+None.
+
+#### Return Data
 ```javascript
 {
     "pid" : 1234,
@@ -120,16 +203,34 @@ Starts the server program that is being managed. Returns a pid and a return code
 }
 ```
 
-### /stop
+/stop
+-----
 Stopps the server program that is being managed. Returns a return code.  The return code is 0 for success.
+
+#### URI Query Options 
+None.
+
+#### POST Parameters
+None.
+
+#### Return Data
 ```javascript
 {
     "return_code" : 0
 }
 ```
 
-### /restart
+/restart
+--------
 Restarts the server program that is being managed. Returns a pid and a return code.  The return code is 0 for success.
+
+#### URI Query Options 
+None.
+
+#### POST Parameters
+None.
+
+#### Return Data
 ```javascript
 {
     "pid" : 1234,
@@ -137,15 +238,28 @@ Restarts the server program that is being managed. Returns a pid and a return co
 }
 ```
 
-### /update
+/update
+-------
 Updates the server wrapper. Returns just a base successful message with an empty data field.
 
-[PUT]
------
-### /file
-Writes the body payload to a file on the system.  For security reasons, the file location will be relative to the working directory of the server wrapper.
+#### URI Query Options 
+None.
 
-__URI Query Options__
+#### POST Parameters
+None.
+
+#### Return Data
+```javascript
+{ }
+```
+
+[PUT]
+=====
+/file
+-----
+Writes the body payload to a file on the system.  For security reasons, the file location will be relative to the working directory of the server wrapper. Returns the path of the file and the new size in bytes.
+
+#### URI Query Options 
 *   __path__= `/path/to/file`
     -   Required
     -   Path is always relative, even if leading `/` is included
@@ -158,7 +272,10 @@ __URI Query Options__
     -   Defaults to `false`
     -   If `true`, the uploaded file will be unzipped in place.
 
-Returns the path of the file and the new size in bytes.
+#### POST Parameters
+None.
+
+#### Return Data
 ```javascript
 {
     "path" : "/path/to/file"
@@ -167,13 +284,20 @@ Returns the path of the file and the new size in bytes.
 ```
 
 [DELETE]
---------
-### /file
+========
+/file
+-----
 Deletes a file on the system.  For security reasons, the file location will be relative to the working directory of the server wrapper.
 
-__URI Query Options__
+#### URI Query Options
 *   __path__= `/path/to/file`
     -   Required
     -   Path is always relative, even if leading `/` is included
 
-Returns just a base successful message with an empty data field. 
+#### POST Parameters
+None.
+
+#### Return Data
+```javascript
+{ }
+```
