@@ -104,10 +104,6 @@ Returns the contents of a file on the system. If the path is a folder, it will b
 *   __path__= `/path/to/file`
     -   Required
     -   Path is always relative, even if leading `/` is included
-*   __binary__= `true` | `false`
-    -   Optional
-    -   Defaults to `false`.
-    -   If `true`, returns the file contents in base64
 
 #### POST Parameters
 None.
