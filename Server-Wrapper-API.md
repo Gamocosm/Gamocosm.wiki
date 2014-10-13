@@ -19,7 +19,12 @@ Basic Points
 All API calls will be issued to the root of the server which is being managed.  For example, if a server application is running at IP `10.0.0.100`then all the following API calls will be issued to `10.0.0.100/foo`
 
 ### Response Payload
-The response payload is the basic object that all API Calls must return.  If they do not return an object of this form the request will be invalid and fail.  All fields are required.
+The response payload is the basic object that all API Calls must return.  If they do not return an object of this form the request will be invalid and fail.  
+Some special API calls do not return the normal Response Payload. In these cases __no__ JSON is returned, instead the response contains raw data.  
+
+For the sake of clarity in the API specification all calls will either return the Response Payload or raw data.  Anything else is considered invalid.
+
+All fields are required.
 ```javascript
 {
     "version" : 1,  // The Server Wrapper API Major version
@@ -108,12 +113,7 @@ Returns the contents of a file on the system. If the path is a folder, it will b
 None.
 
 #### Return Data
-```javascript
-{
-    "contents" : "...",
-    "binary" : true | false // True if the returned output is in binary form
-}
-```
+Raw File Data
 
 /ls
 ---
@@ -273,7 +273,7 @@ Writes the body payload to a file on the system.  For security reasons, the file
     -   If `true`, the uploaded file will be unzipped in place.
 
 #### POST Parameters
-None.
+Raw File Data.
 
 #### Return Data
 ```javascript
