@@ -1,0 +1,57 @@
+## Operating System
+Gamocosm creates droplets running 64 bit Fedora 20.
+
+## Opening Ports
+`firewalld` provides a dynamically managed firewall.
+It's included by default on Fedora and handles the dirty work of managing iptables; there's no need to use iptables.
+Gamocosm opens ports 5000 and 25565 for TCP (for the Minecraft Server Wrapper and Minecraft respectively).
+Port 22 is open by default for SSH.
+
+- `firewall-cmd --get-zones` (supported zones)
+- `firewall-cmd --list-all-zones` (zones with enabled features)
+- `firewall-cmd --get-default-zone`
+- `firewall-cmd --set-default-zone=<zone>`
+- `firewall-cmd [--permanent] [--zone=<zone>] --add-port=<port>[-<port>]/<protocol>`
+- `firewall-cmd [--permanent] [--zone=<zone>] --remove-port=<port>[-<port>]/<protocol>`
+- `firewall-cmd [--zone=<zone>] --query-port=<port>[-<port>]/<protocol>` (query if port and protocol combination enabled in a zone)
+
+When you add `--permanent`, it does not affect the runtime firewall.
+The changes will take affect after rebooting.
+Usually, when adding ports you want to run the command once with and once without `--permanent`, to make the changes immediate and persistent.
+
+Example
+```
+firewall-cmd --add-port=9010/tcp
+firewall-cmd --permanent --add-port=9010/tcp
+```
+
+Source: [Fedora wiki][3]
+
+## Tmux
+Tmux is a terminal multiplexer.
+It is installed by default by Gamocosm.
+You can use it to have multiple windows in a single SSH session.
+You can also use it to leave processes running after disconnecting from SSH, and you can reattach the tmux windows later.
+Read more about it on its [project homepage][1]
+
+## Swap file
+Creating a swap (run as root, or with sudo)
+```
+fallocate -l 512M /swapfile # create swap file, M for Megabytes, G for Gigabytes
+chmod 600 /swapfile # set proper permissions
+mkswap /swapfile # format to swap file
+swapon /swapfile # activate swap file
+echo "/swapfile none swap defaults 0 0" >> /etc/fstab # make permanent, add to fstab
+```
+Removing a swap file (run as root, or with sudo)
+```
+swapoff /swapfile
+rm -f /swapfile
+sed -i "/\/swapfile none swap defaults 0 0/d" /etc/fstab # remove line from fstab
+```
+
+Source: [ArchLinux wiki][2]
+
+[1]: http://tmux.sourceforge.net
+[2]: https://wiki.archlinux.org/index.php/swap
+[3]: https://fedoraproject.org/wiki/FirewallD
