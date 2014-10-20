@@ -1,1 +1,23 @@
 Welcome to the Gamocosm wiki!
+
+Please submit an issue if you have any questions or need clarification.
+We are continually trying to improve the documentation/wiki, explain how everything works, and make Gamocosm as transparent as possible.
+
+## For users
+
+- [FTP and SSH][1]
+- [Installing different versions of Minecraft][2] (mods, plugins, custom servers, etc.)
+- [Additional info for server admins][3]
+
+## For developers
+
+- [Roadmap][4]
+- [Server wrapper development workflow][5]
+- [Server wrapper API][6]
+
+[1]: https://github.com/Gamocosm/Gamocosm/wiki/FTP-and-SSH
+[2]: https://github.com/Gamocosm/Gamocosm/wiki/Installing-different-versions-of-Minecraft
+[3]: https://github.com/Gamocosm/Gamocosm/wiki/Additional-Info-for-Server-Admins
+[4]: https://github.com/Gamocosm/Gamocosm/wiki/Roadmap
+[5]: https://github.com/Gamocosm/Gamocosm/wiki/Server-Wrapper-Deployment-Workflow
+[6]: https://github.com/Gamocosm/Gamocosm/wiki/Server-Wrapper-API
