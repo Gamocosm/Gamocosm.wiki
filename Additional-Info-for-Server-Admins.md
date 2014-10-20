@@ -1,7 +1,8 @@
-## Operating System
+## Basic info
 Gamocosm creates droplets running 64 bit Fedora 20.
+You can see everything Gamocsom does in [`app/workers/setup_server_worker.rb`][4]
 
-## Opening Ports
+## Opening ports
 `firewalld` provides a dynamically managed firewall.
 It's included by default on Fedora and handles the dirty work of managing iptables; there's no need to use iptables.
 Gamocosm opens ports 5000 and 25565 for TCP (for the Minecraft Server Wrapper and Minecraft respectively).
@@ -35,6 +36,8 @@ You can also use it to leave processes running after disconnecting from SSH, and
 Read more about it on its [project homepage][1]
 
 ## Swap file
+Gamocosm creates a 1GB swap `/swapfile` by default.
+You can create multiple swaps and enable them.
 Creating a swap (run as root, or with sudo)
 ```
 fallocate -l 512M /swapfile # create swap file, M for Megabytes, G for Gigabytes
@@ -55,3 +58,4 @@ Source: [ArchLinux wiki][2]
 [1]: http://tmux.sourceforge.net
 [2]: https://wiki.archlinux.org/index.php/swap
 [3]: https://fedoraproject.org/wiki/FirewallD
+[4]: https://github.com/Gamocosm/Gamocosm/blob/master/app/workers/setup_server_worker.rb
