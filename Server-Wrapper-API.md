@@ -1,6 +1,8 @@
 This standardizes server application deployment and management.  The following API will be implemented in Python. Feel free to write other implementations, just let us know and we will make sure your library is added to the list.
 
-__This is *NOT* ready for use.  The API spec is still very much in flux and is being worked on.  This message will be deleted once the spec is complete and development has started on the Python library__
+~~__This is *NOT* ready for use.  The API spec is still very much in flux and is being worked on.  This message will be deleted once the spec is complete and development has started on the Python library__~~
+
+__The API is now under development [here](https://github.com/Gamocosm/AppApi).  The API Spec is still being tweaked, but it is much more defined/stable now. There will be no more big changes, but small things such as get and post parameters may change or be added in.  This message will be deleted when the API implementation is complete.  Help is more than welcome!__
 
 Known Implementations
 ---------------------
