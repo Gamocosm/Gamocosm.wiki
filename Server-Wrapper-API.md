@@ -66,24 +66,9 @@ Or None. if there are no options
 
 [GET]
 =====
-/ping
+/
 -----
-Returns just a base successful message with an empty data field.
-
-#### URI Query Options 
-None.
-
-#### POST Parameters
-None.
-
-#### Return Data
-```javascript
-{ }
-```
-
-/version
---------
-Returns the current wrapper version number.
+Returns basic information about the wrapper and application.
 
 #### URI Query Options 
 None.
@@ -94,7 +79,8 @@ None.
 #### Return Data
 ```javascript
 {
-    "version" : 1
+    "wrapper_version" : 1,
+    "pid" : 1234,
 }
 ```
 
@@ -160,24 +146,6 @@ None.
             }
         ]
     }
-}
-```
-
-/pid
-----
-Checks if the process the wrapper is managing is still running.  Returns a pid and a return code.  The return code is 0 for success.
-
-#### URI Query Options 
-None.
-
-#### POST Parameters
-None.
-
-#### Return Data
-```javascript
-{
-    "pid" : 1234,
-    "return_code" : 0
 }
 ```
 
