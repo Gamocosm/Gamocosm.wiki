@@ -18,7 +18,7 @@ Basic Points
 *   The API is [UTF-8 Encoded](http://www.utf-8.com/)
 *   All API calls return [JSON Objects](http://json.org/)
 
-All API calls will be issued to the root of the server which is being managed.  For example, if a server application is running at IP `10.0.0.100`then all the following API calls will be issued to `10.0.0.100/foo`
+All API calls will be issued to the root of the server which is being managed.  For example, if a server application is running at IP `10.0.0.100`then all the following API calls will be issued to `10.0.0.100/foo`.  All API calls also include a query parameter of `?key=secure_key`
 
 ### Response Payload
 The response payload is the basic object that all API Calls must return.  If they do not return an object of this form the request will be invalid and fail.  
