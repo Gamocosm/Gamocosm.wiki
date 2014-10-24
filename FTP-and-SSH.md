@@ -58,7 +58,7 @@ On Windows, you need to download an SSH client. We recommend [PuTTY][2]. Downloa
 
 ## SSH: Connecting
 
-In your terminal, run `ssh -oStrictHostKeyChecking=no -oUserKnownHostsFile=/dev/null <user>@<host>`.
+In your terminal, run `ssh -oStrictHostKeyChecking=no -oUserKnownHostsFile=/dev/null -p <port> <user>@<host>`.
 If you leave out the two "-o" flags, SSH will ask you about a fingerprint.
 Type "yes" to continue, and SSH will save the fingerprint.
 If you restart your server, it will have another fingerprint, and you will have to remove the saved fingerprint from `~/.ssh/known_hosts` to continue.
@@ -73,10 +73,10 @@ If your server IP address changes, you may not get the warning about a changed f
 If you have connected to that IP before, then your SSH client may have recorded the old fingerprint and warn you.
 
 ## SSH: Use
-To upload files, you can use `scp` (secure copy, transfer files over SSH): `scp <path/to/your/file> <user>@<host>:<path/to/remote/file>` (run this from your computer's terminal).
+To upload files, you can use `scp` (secure copy, transfer files over SSH): `scp -P <port> <path/to/your/file> <user>@<host>:<path/to/remote/file>` (run this from your computer's terminal).
 Alternatively, you can download the directly from the server with wget: `wget -O <name/or/path/to/your/file> <url>` (run this while SSH'd into your server).
 
-To download files from your server, run `scp <user>@<host>:<path/to/remote/file> path/to/local/file` (notice: this is just the reverse of uploading files).
+To download files from your server, run `scp -P <port> <user>@<host>:<path/to/remote/file> path/to/local/file` (notice: this is just the reverse of uploading files).
 
 To edit text files remotely, you can use a terminal based editor such as [vi][2].
 You don't have to download files, edit them locally, and upload them, which is one way SSH is faster/more convenient than FTP.
