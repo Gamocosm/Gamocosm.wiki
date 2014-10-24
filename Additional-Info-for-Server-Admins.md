@@ -5,8 +5,7 @@ You can see everything Gamocsom does in [`app/workers/setup_server_worker.rb`][4
 ## Opening ports
 `firewalld` provides a dynamically managed firewall.
 It's included by default on Fedora and handles the dirty work of managing iptables; there's no need to use iptables.
-Gamocosm opens ports 5000 and 25565 for TCP (for the Minecraft Server Wrapper and Minecraft respectively).
-Port 22 is open by default for SSH.
+Gamocosm opens ports 5000 ([Minecraft Server Wrapper][5]), 25565 (Minecraft), and 4022 (SSH) to TCP.
 
 - `firewall-cmd --get-zones` (supported zones)
 - `firewall-cmd --list-all-zones` (zones with enabled features)
@@ -35,6 +34,15 @@ You can use it to have multiple windows in a single SSH session.
 You can also use it to leave processes running after disconnecting from SSH, and you can reattach the tmux windows later.
 Read more about it on its [project homepage][1]
 
+## Changing the SSH port
+Gamocosm sets up SSH on port 4022. You can read more about it on this [Stack Exchange/Security thread][6], but in short changing the default SSH port reduces the number of generic hacking attempts
+
+1. **Open up the new ports!** See the `firewalld` instructions above. If you don't open the new ports in the firewall, you won't be able to connect
+1. Edit `/etc/ssh/sshd_config`. There should be a line `Port 4022`. Change the number to whatever you want. 22 is the default SSH port
+1. Run `(sudo) systemctl restart sshd`
+1. Update the "SSH port" under the "Advanced" tab on Gamocosm. Otherwise, Gamocosm won't know how to connect to your server (it uses SSH to perform updates if necessary, and test when a server is ready; sometimes when Digital Ocean says a droplet is active, it's not reachable by the network immediately)
+1. Then next time you try to SSH, use the new port (you won't be disconnected from your existing sessions)
+
 ## Swap file
 Gamocosm creates a 1GB swap `/swapfile` by default.
 You can create multiple swaps and enable them.
@@ -59,3 +67,5 @@ Source: [ArchLinux wiki][2]
 [2]: https://wiki.archlinux.org/index.php/swap
 [3]: https://fedoraproject.org/wiki/FirewallD
 [4]: https://github.com/Gamocosm/Gamocosm/blob/master/app/workers/setup_server_worker.rb
+[5]: https://github.com/Gamocosm/minecraft-server_wrapper
+[6]: http://security.stackexchange.com/questions/32308/should-i-change-the-default-ssh-port-on-linux-servers
