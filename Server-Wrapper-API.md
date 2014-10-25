@@ -18,6 +18,8 @@ Basic Points
 *   The API is [UTF-8 Encoded](http://www.utf-8.com/)
 *   All API calls return [JSON Objects](http://json.org/)
 
+
+
 All API calls will be issued to the root of the server which is being managed.  For example, if a server application is running at IP `10.0.0.100`then all the following API calls will be issued to `10.0.0.100/foo`.  All API calls also include a query parameter of `?key=secure_key`
 
 ### Response Payload
@@ -30,13 +32,22 @@ All fields are required.
 ```javascript
 {
     "version" : 1,  // The Server Wrapper API Major version
-    "errors" : [],  // An array of any error messages
+    "error" : null,  // An error message or null
     "data" : {
         // Anything specific to the API call is encapsulated here
-    }
+    },
+    "status_code" : 200 // HTTP Status Code
 }
 ```
 
+About Errors
+------------
+The API Uses error slugs.  A slug is short, descriptive string all lowercase seperated by hiphens.  For example `'invalid-input'` is a proper error slug.
+
+The return message has the status_code in two places.  The HTTP packet has a proper status code header and the return JSON has a status_code field
+
+API Endpoints
+=============
 For the sake of simplicity all of the following documentation will only show contents of the `"data"` object.
 
 The following is an example api documentation specification that should be copied when adding new api calls.
@@ -132,21 +143,24 @@ None.
 #### Return Data
 `action_name` is the URI location __/action_name__.
 ```javascript
-{
-    "action_name" : {
-        "name" : "Display Name for Action",
-        "description" : "Descriptive text for action",
-        "method" : "GET" | "POST" | "PUT" | "DELETE",
-        "options" : [
-            "option_1" : {
-                "name" : "Display Name for Option"
-                "type" : "string" | "boolean" | "integer",
-                "required" : true | false,
-                "default" : "default value"
-            }
-        ]
-    }
-}
+[
+    {
+        "action_name" : {
+            "name" : "Display Name for Action",
+            "description" : "Descriptive text for action",
+            "method" : "GET" | "POST" | "PUT" | "DELETE",
+            "options" : [
+                "option_1" : {
+                    "name" : "Display Name for Option"
+                    "type" : "string" | "boolean" | "integer",
+                    "required" : true | false,
+                    "default" : "default value"
+                }
+            ]
+        }
+    },
+    ...
+]
 ```
 
 [POST]
