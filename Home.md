@@ -8,6 +8,7 @@ We are continually trying to improve the documentation/wiki, explain how everyth
 - [FTP and SSH][1]
 - [Installing different versions of Minecraft][2] (mods, plugins, custom servers, etc.)
 - [Additional info for server admins][3]
+- [Server advanced tab documentation][7]
 
 ## For developers
 
@@ -21,3 +22,4 @@ We are continually trying to improve the documentation/wiki, explain how everyth
 [4]: https://github.com/Gamocosm/Gamocosm/wiki/Roadmap
 [5]: https://github.com/Gamocosm/Gamocosm/wiki/Server-Wrapper-Deployment-Workflow
 [6]: https://github.com/Gamocosm/Gamocosm/wiki/Server-Wrapper-API
+[7]: https://github.com/Gamocosm/Gamocosm/wiki/Server-advanced-tab-documentation
