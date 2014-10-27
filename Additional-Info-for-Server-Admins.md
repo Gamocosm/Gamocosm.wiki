@@ -5,7 +5,8 @@ You can see everything Gamocsom does in [`app/workers/setup_server_worker.rb`][4
 ## Opening ports
 `firewalld` provides a dynamically managed firewall.
 It's included by default on Fedora and handles the dirty work of managing iptables; there's no need to use iptables.
-Gamocosm opens ports 5000 ([Minecraft Server Wrapper][5]), 25565 (Minecraft), and 4022 (SSH) to TCP.
+Gamocosm opens ports 5000 ([Minecraft Server Wrapper][5]), and 25565 (Minecraft) to TCP.
+It also opens whatever [`ssh_port`][7] under the "Advanced" tab is to TCP the first time you start a server (if you change the SSH port on your server later, you should update this).
 
 - `firewall-cmd --get-zones` (supported zones)
 - `firewall-cmd --list-all-zones` (zones with enabled features)
@@ -69,3 +70,4 @@ Source: [ArchLinux wiki][2]
 [4]: https://github.com/Gamocosm/Gamocosm/blob/master/app/workers/setup_server_worker.rb
 [5]: https://github.com/Gamocosm/minecraft-server_wrapper
 [6]: http://security.stackexchange.com/questions/32308/should-i-change-the-default-ssh-port-on-linux-servers
+[7]: https://github.com/Gamocosm/Gamocosm/wiki/Server-advanced-tab-documentation
