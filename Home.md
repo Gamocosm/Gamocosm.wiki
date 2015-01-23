@@ -11,6 +11,11 @@ We are continually trying to improve the documentation/wiki, explain how everyth
 - [Server advanced tab documentation][7]
 
 ## For developers
+Nothing yet :(
+The README and rest of the wiki should explain most of everything you need to know.
+If there is anything missing, please submit an issue!
+
+## Out of date
 
 - [Roadmap][4]
 - [Server wrapper development workflow][5]

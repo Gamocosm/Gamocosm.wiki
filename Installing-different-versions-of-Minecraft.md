@@ -1,6 +1,8 @@
-By default Gamocosm installs the latest version of vanilla Minecraft for you.
+Gamocosm has a [repo of scripts][7] it uses to install some servers automatically.
 Because Gamocosm and Digital Ocean give you full access to your servers, running a different version of Minecraft is easy.
 You can install older versions of Minecraft, bleeding edge snapshots, mods, plugins, or completely custom servers!
+
+We recommend trying [MCServer][8], the performant C++ Minecraft server.
 
 ## Notes
 
@@ -13,11 +15,18 @@ Gamocosm (or more accurately, the [Minecraft Server Wrapper][3] Gamocosm uses) s
 If `minecraft_server-run.jar` doesn't exist, Gamocosm looks for a `minecraft_server-run.sh` shell script.
 So all that matters is you name the file you want to start `minecraft_server-run.jar` (see instructions below for non-jar servers/using the shell script).
 
-## Requirements
+## Adding official support for new servers
+1. Submit a pull request for a script to install the server at the [gamocosm-minecraft-flavours][7] repository (you can read more about what the scripts should do there)
+1. Add an entry to `Gamocosm#minecraft_flavours` in [`config/application.rb`][9]
+	- `name`: name displayed in dropdown menu
+	- `value`: should be of the form `<script name without .sh extension>/<server version>`
+
+## Manually installing Minecraft
+### Requirements
 - Make sure you know how to [FTP][1] or [SSH][2]. This is how you connect to the server and upload/edit files
 - Have your new server jar file ready
 
-## Instructions
+### Instructions
 1. Start the (physical) server, then stop Minecraft
 1. Connect with FTP or SSH. Minecraft files are located in `~/minecraft`
 1. Backup your world
@@ -28,7 +37,7 @@ So all that matters is you name the file you want to start `minecraft_server-run
 You can do this for any jar files, such as Bukkit, Technic, Feed the Beast, etc.
 All that matters is that the jar file to start is named `minecraft_server-run.jar`.
 
-## Example: Bukkit
+### Example: Bukkit
 Simply upload the server jar and rename it to `minecraft_server-run.jar` (this is no different from vanilla Minecraft/the instructions above).
 Place plugins in a `plugins` folder (create it if it doesn't exist)
 
@@ -36,7 +45,7 @@ Currently, there's all this legal stuff going on with Bukkit.
 There are other projects that implement the Bukkit API, such as [Glowstone][6].
 Using other servers is no different; simply rename the server jar to `minecraft_server-run.jar`
 
-## Example: Minecraft Forge
+### Example: Minecraft Forge
 First, you should read the installation instructions in the [Forge Wiki][5].
 
 - Forge is slightly different because it uses two files: `forge-<version>-universal.jar` containing Minecraft Forge and `minecraft_server.<version>.jar` containing a vanilla server
@@ -45,11 +54,18 @@ First, you should read the installation instructions in the [Forge Wiki][5].
 - You can download and run the [Forge installer][4] on your local computer, and upload the files to the server, or SSH and run the installer there directly (`java -jar forge-<version>-installer.jar --installServer`. This creates the two files in the current directory. Make sure you rename `forge-<version>-universal.jar` to `minecraft_server-run.jar`)
 - Place mods in a `mods` folder (create it if it doesn't exist)
 
-## Non-jar servers
+### Non-jar servers, such as MCServer
 
 1. Delete the `minecraft_server-run.jar` file, so Gamocosm doesn't try to start it
 1. Create a shell script `minecraft_server-run.sh`
 1. Ensure it is executable (`chmod u+x minecraft_server-run.sh`)
+
+For example, for [MCServer][8], Gamocosm's [setup script][7] creates a file like this:
+
+```
+#!/bin/bash
+./MCServer
+```
 
 Gamocosm will run this shell script to start your server.
 
@@ -59,3 +75,6 @@ Gamocosm will run this shell script to start your server.
 [4]: http://files.minecraftforge.net/
 [5]: http://www.minecraftforge.net/wiki/Installation/Universal
 [6]: http://www.glowstone.net
+[7]: https://github.com/Gamocosm/gamocosm-minecraft-flavours
+[8]: https://github.com/mc-server/MCServer
+[9]: https://github.com/Gamocosm/Gamocosm/blob/master/config/application.rb
