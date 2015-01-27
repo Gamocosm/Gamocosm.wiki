@@ -18,8 +18,9 @@ So all that matters is you name the file you want to start `minecraft_server-run
 ## Adding official support for new servers
 1. Submit a pull request for a script to install the server at the [gamocosm-minecraft-flavours][7] repository (you can read more about what the scripts should do there)
 1. Add an entry to `Gamocosm#minecraft_flavours` in [`config/application.rb`][9]
+	- key: unique identifier, should be of the form `<script name without .sh extension>/<server version>`
 	- `name`: name displayed in dropdown menu
-	- `value`: should be of the form `<script name without .sh extension>/<server version>`
+	- `time`: estimated time for install
 
 ## Manually installing Minecraft
 ### Requirements
