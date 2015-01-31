@@ -4,6 +4,19 @@ You can install older versions of Minecraft, bleeding edge snapshots, mods, plug
 
 We recommend trying [MCServer][8], the performant C++ Minecraft server.
 
+## Adding official support for new servers
+1. Submit a pull request for a script to install the server at the [gamocosm-minecraft-flavours][7] repository (you can read more about what the scripts should do there)
+1. Add an entry to `Gamocosm#minecraft_flavours` in [`config/application.rb`][9]
+	- key: unique identifier, should be of the form `<script name without .sh extension>/<server version>`
+	- `name`: name displayed in dropdown menu
+	- `time`: estimated time for install
+	- `developers`: array
+	- `website`: string
+	- `notes`: array of strings, optional (e.g. "2GB+ recommended")
+
+If you would like support for a server or modpack, or think one would be useful, please submit an issue, and we will try to work on it.
+Thanks!
+
 ## Notes
 
 - Your home folder is `/home/mcuser`. This is sometimes abbreviated as a tilda (`~`)
@@ -14,13 +27,6 @@ We recommend trying [MCServer][8], the performant C++ Minecraft server.
 Gamocosm (or more accurately, the [Minecraft Server Wrapper][3] Gamocosm uses) simply looks for a `minecraft_server-run.jar` file and starts it.
 If `minecraft_server-run.jar` doesn't exist, Gamocosm looks for a `minecraft_server-run.sh` shell script.
 So all that matters is you name the file you want to start `minecraft_server-run.jar` (see instructions below for non-jar servers/using the shell script).
-
-## Adding official support for new servers
-1. Submit a pull request for a script to install the server at the [gamocosm-minecraft-flavours][7] repository (you can read more about what the scripts should do there)
-1. Add an entry to `Gamocosm#minecraft_flavours` in [`config/application.rb`][9]
-	- key: unique identifier, should be of the form `<script name without .sh extension>/<server version>`
-	- `name`: name displayed in dropdown menu
-	- `time`: estimated time for install
 
 ## Manually installing Minecraft
 ### Requirements
