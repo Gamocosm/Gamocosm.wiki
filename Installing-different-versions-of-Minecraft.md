@@ -6,13 +6,15 @@ We recommend trying [MCServer][8], the performant C++ Minecraft server.
 
 ## Adding official support for new servers
 1. Submit a pull request for a script to install the server at the [gamocosm-minecraft-flavours][7] repository (you can read more about what the scripts should do there)
-1. Add an entry to `Gamocosm#minecraft_flavours` in [`config/application.rb`][9]
-	- key: unique identifier, should be of the form `<script name without .sh extension>/<server version>`
-	- `name`: name displayed in dropdown menu
+1. Add an entry to [`config/minecraft_flavours.yml`][9]
+	- key: unique identifier, should be the install script name without the `.sh` extension
+	- `versions`:
+		- `name`: displayed in dropdown menu
+		- `tag`: will be passed to the install script as the environment variable `$MINECRAFT_FLAVOUR_VERSION`
 	- `time`: estimated time for install
 	- `developers`: array
 	- `website`: string
-	- `notes`: array of strings, optional (e.g. "2GB+ recommended")
+	- `notes`: array of strings, e.g. "2GB+ recommended"
 
 If you would like support for a server or modpack, or think one would be useful, please submit an issue, and we will try to work on it.
 Thanks!
@@ -84,4 +86,4 @@ Gamocosm will run this shell script to start your server.
 [6]: http://www.glowstone.net
 [7]: https://github.com/Gamocosm/gamocosm-minecraft-flavours
 [8]: https://github.com/mc-server/MCServer
-[9]: https://github.com/Gamocosm/Gamocosm/blob/master/config/application.rb
+[9]: https://github.com/Gamocosm/Gamocosm/blob/master/config/minecraft_flavours.yml
