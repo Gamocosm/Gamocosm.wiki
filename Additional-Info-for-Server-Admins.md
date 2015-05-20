@@ -1,10 +1,13 @@
 ## Basic info
-Gamocosm creates droplets running 64 bit Fedora 20.
+Gamocosm creates droplets running 64 bit Fedora 21.
 You can see everything Gamocsom does in [`app/workers/setup_server_worker.rb`][4]
 
 ## Opening ports
-`firewalld` provides a dynamically managed firewall.
-It's included by default on Fedora and handles the dirty work of managing iptables; there's no need to use iptables.
+`firewalld` sits on top of `iptables` and provides a dynamically managed firewall.
+Many people (myself included) are familiar with `iptables`, but after quickly getting used to it, I find it much easier to use, for experienced and new techies alike.
+It was included by default on the Fedora 20 distribution.
+Fedora 21 does not include an active firewall service by default, so Gamocosm installs `firewalld`.
+
 Gamocosm opens ports 5000 ([Minecraft Server Wrapper][5]), and 25565 (Minecraft) to TCP.
 It also opens whatever [`ssh_port`][7] under the "Advanced" tab is to TCP the first time you start a server (if you change the SSH port on your server later, you should update this).
 
@@ -38,7 +41,7 @@ Read more about it on its [project homepage][1]
 ## Changing the SSH port
 Gamocosm sets up SSH on port 4022. You can read more about it on this [Stack Exchange/Security thread][6], but in short changing the default SSH port reduces the number of generic hacking attempts
 
-1. **Open up the new ports!** See the `firewalld` instructions above. If you don't open the new ports in the firewall, you won't be able to connect
+1. **Open up the new ports!** See the `firewalld` instructions above. If you don't open the new ports in the firewall, you won't be able to connect. **In Fedora 21 you also have to update SELinux!** Run `semanage port -a -t ssh_port_t -p tcp <port>`. To show the ports SSH is allowed on, run `semanage port -l | grep ssh`
 1. Edit `/etc/ssh/sshd_config`. There should be a line `Port 4022`. Change the number to whatever you want. 22 is the default SSH port
 1. Run `(sudo) systemctl restart sshd`
 1. Update the "SSH port" under the "Advanced" tab on Gamocosm. Otherwise, Gamocosm won't know how to connect to your server (it uses SSH to perform updates if necessary, and test when a server is ready; sometimes when Digital Ocean says a droplet is active, it's not reachable by the network immediately)
