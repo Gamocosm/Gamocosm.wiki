@@ -9,6 +9,7 @@ We are continually trying to improve the documentation/wiki, explain how everyth
 - [Installing different versions of Minecraft][2] (mods, plugins, custom servers, etc.)
 - [Additional info for server admins][3]
 - [Server advanced tab documentation][7]
+- [Scripting the Minecraft Server Wrapper][8]
 
 ## For developers
 Nothing yet :(
@@ -28,3 +29,4 @@ If there is anything missing, please submit an issue!
 [5]: https://github.com/Gamocosm/Gamocosm/wiki/Server-Wrapper-Deployment-Workflow
 [6]: https://github.com/Gamocosm/Gamocosm/wiki/Server-Wrapper-API
 [7]: https://github.com/Gamocosm/Gamocosm/wiki/Server-advanced-tab-documentation
+[8]: https://github.com/Gamocosm/Gamocosm/wiki/Scripting-the-Minecraft-Server-Wrapper
