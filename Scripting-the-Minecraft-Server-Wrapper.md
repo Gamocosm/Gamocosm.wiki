@@ -31,14 +31,14 @@ There is a client in MCSW repo that simplifies doing these long `curl`s (it just
 It's pretty simple to use:
 
 ```
-/opt/gamocosm/bin/mcsw-client.sh start '{ "ram": "1024M" }'
-/opt/gamocosm/bin/mcsw-client.sh stop
-/opt/gamocosm/bin/mcsw-client.sh exec '{ "command": "say hi" }'
+/opt/gamocosm/bin/mcsw-client start '{ "ram": "1024M" }'
+/opt/gamocosm/bin/mcsw-client stop
+/opt/gamocosm/bin/mcsw-client exec '{ "command": "say hi" }'
 ```
 
 If you don't want to type the whole path every time, you can add it onto your `$PATH` environment variable.
 Add `PATH="$PATH:/opt/gamocosm/bin"` to your `~/.bash_profile` (will be available whenever you SSH/login to your server) or whatever script you're writing (will be available locally).
-Then you can just do `mcsw-client.sh ...`.
+Then you can just do `mcsw-client ...`.
 
 ### Example script
 Here is a script that will do a backup of a server.
@@ -48,7 +48,7 @@ Here is a script that will do a backup of a server.
 
 PATH="$PATH:/opt/gamocosm/bin"
 
-mcsw-client.sh exec '{ "command": "save-all" }'
+mcsw-client exec '{ "command": "save-all" }'
 
 cd "$HOME/minecraft"
 mkdir -p backups
