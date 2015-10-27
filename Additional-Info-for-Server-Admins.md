@@ -1,6 +1,8 @@
 ## Basic info
-Gamocosm creates droplets running 64 bit Fedora 21.
-You can see everything Gamocsom does in [`app/workers/setup_server_worker.rb`][4]
+Gamocosm creates droplets running 64 bit Fedora 22.
+You can see everything Gamocosm does in [`app/workers/setup_server_worker.rb`][4].
+The directory `server_setup` in the project root contains additional resources used for setting up servers.
+As of 2015 October 27, it currently only contains zram scripts
 
 ## Opening ports
 `firewalld` sits on top of `iptables` and provides a dynamically managed firewall.
@@ -47,6 +49,19 @@ Gamocosm sets up SSH on port 4022. You can read more about it on this [Stack Exc
 1. Update the "SSH port" under the "Advanced" tab on Gamocosm. Otherwise, Gamocosm won't know how to connect to your server (it uses SSH to perform updates if necessary, and test when a server is ready; sometimes when Digital Ocean says a droplet is active, it's not reachable by the network immediately)
 1. Then next time you try to SSH, use the new port (you won't be disconnected from your existing sessions)
 
+## Zram
+Zram is a kernel module available since Linux 3.14 (Fedora 22 is on 4.0) which avoids paging to the disk by using a compressed block in RAM.
+It is often helpful for devices with limited RAM (e.g. Google uses it for both Chrome OS and Android)
+
+There is a systemd service file and helper script based on Ubuntu's `zram-config` package in `server_setup`.
+Gamocosm puts them in `/usr/bin/zram-helper` and `/etc/systemd/system/zram.service` (as you can see in `app/workers/setup_server_worker.rb`).
+To disable zram, do `(sudo) systemctl disable zram` (don't start on boot) and `(sudo) zram-helper stop`.
+You can optionally delete the two files above (but it really makes no difference)
+
+The total zram size is half the amount of RAM, and is divided into `N` devices, where `N` is the number of processors (this is what Ubuntu does)
+
+Sources: [Linux kernel doc on zram][8], [ArchLinux wiki on zram][9], [ArchLinux wiki on systemd][10], [Ubuntu `zram-config`][11]
+
 ## Swap file
 Gamocosm creates a 1GB swap `/swapfile` by default.
 You can create multiple swaps and enable them.
@@ -74,3 +89,7 @@ Source: [ArchLinux wiki][2]
 [5]: https://github.com/Gamocosm/minecraft-server_wrapper
 [6]: http://security.stackexchange.com/questions/32308/should-i-change-the-default-ssh-port-on-linux-servers
 [7]: https://github.com/Gamocosm/Gamocosm/wiki/Server-advanced-tab-documentation
+[8]: http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/Documentation/blockdev/zram.txt
+[9]: https://wiki.archlinux.org/index.php/Maximizing_performance#Zram_or_zswap
+[10]: https://wiki.archlinux.org/index.php/Systemd_FAQ#How_can_I_make_a_script_start_during_the_boot_process.3F
+[11]: http://packages.ubuntu.com/vivid/zram-config
