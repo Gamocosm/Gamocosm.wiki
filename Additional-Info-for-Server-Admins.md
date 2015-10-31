@@ -55,7 +55,10 @@ It is often helpful for devices with limited RAM (e.g. Google uses it for both C
 
 There is a systemd service file and helper script based on Ubuntu's `zram-config` package in `server_setup`.
 Gamocosm puts them in `/usr/bin/zram-helper` and `/etc/systemd/system/zram.service` (as you can see in `app/workers/setup_server_worker.rb`).
-To disable zram, do `(sudo) systemctl disable zram` (don't start on boot) and `(sudo) zram-helper stop`.
+However, Gamocosm only enables zram for servers with less than 4GB of RAM
+
+To enable zram (enabled by default for servers < 4GB), do `(sudo) systemctl enable zram` (start on boot) and `(sudo) systemctl start zram` (start right now).
+To disable zram, do `(sudo) systemctl disable zram` (don't start on boot) and `(sudo) zram-helper stop` (stop right now).
 You can optionally delete the two files above (but it really makes no difference)
 
 The total zram size is half the amount of RAM, and is divided into `N` devices, where `N` is the number of processors (this is what Ubuntu does)
