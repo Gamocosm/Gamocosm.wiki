@@ -10,6 +10,7 @@ We are continually trying to improve the documentation/wiki, explain how everyth
 - [Additional info for server admins][3]
 - [Server advanced tab documentation][7]
 - [Scripting the Minecraft Server Wrapper][8]
+- [Troubleshooting][9]
 
 ## For developers
 Nothing yet :(
@@ -30,3 +31,4 @@ If there is anything missing, please submit an issue!
 [6]: https://github.com/Gamocosm/Gamocosm/wiki/Server-Wrapper-API
 [7]: https://github.com/Gamocosm/Gamocosm/wiki/Server-advanced-tab-documentation
 [8]: https://github.com/Gamocosm/Gamocosm/wiki/Scripting-the-Minecraft-Server-Wrapper
+[9]: https://github.com/Gamocosm/Gamocosm/wiki/Troubleshooting
