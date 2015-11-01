@@ -7,28 +7,35 @@ I'm trying to keep a list of problems encountered and how to fix them
 ### Examples
 - manually created a server on Digital Ocean
 - when you click stop, Gamocosm says the server isn't running
+- IP address or status are "error"
 
 ### Notes
 - The solution below should fix a lot of problems related to incorrect state. It's often worth trying if you have an issue and although it's a little troublesome, it should never make things worse
+- If your server had never finished setting up (you never played on it), it's easier to delete the whole thing from Gamocosm and create a new one
 
 ### Solution
+In Gamocosm's database, a "server" contains information about its corresponding server/snapshot on Digital Ocean.
+Sometimes the state gets corrupted; e.g. if the server gets deleted on Digital Ocean, Gamocosm doesn't know about it.
+The fix is to create a new Gamocosm server with the right information.
+You can safely delete the old Gamocosm server after everything is working.
+
 1. Make sure you have a snapshot of the server on Digital Ocean
   - If your server is running:
     1. Go to Digital Ocean's control panel
     1. Stop the server
     1. Create a snapshot of the server (name doesn't matter)
-  - If your server is not running, then you should have a snapshot; **Gamocosm never deletes snapshots unless it's successfully started the server**
-1. If your server was running, delete it after creating a snapshot
+  - If your server is not running, then you should have a snapshot; **Gamocosm only deletes snapshots after it has successfully started a server, or when you delete a server with a saved snapshot**
+1. If your server was running, delete it on Digital Ocean after you have the snapshot
 1. Go to the Gamocosm servers page, and scroll down to the "Digital Ocean" section
-1. Click "refresh cache", find the snapshot and copy the ID
-1. Go to Gamocosm's control panel for your server
+1. Click "refresh cache", find the snapshot, and copy the ID
+1. Create a new server on Gamocosm with the same location and size (you can have the same name), and go to its control panel
 1. Go to the "Advanced" tab
-   - Delete everything in the "pending operation" field
-   - Set the "Digital Ocean saved snapshot ID" to the one you copied
-   - SSH port should be 4022 if you haven't changed it
-   - Setup stage should be 5 (as of 2015 October 31) unless it's a newly created server, in which case it's probably easier to delete and recreate the server
-   - Digital Ocean region slug and Digital Ocean size slug should be whatever you created it with
-1. You should be able to click start and Gamocosm will start a server from the snapshot and be able to keep track of it
+   - Set "SSH port" to be `4022` (or whatever you changed it to; `4022` is the default, see the [FTP and SSH][1] wiki page for more details)
+   - Set "Setup stage" to be `5`, the finished value as of 2015 November 1 (see the [Server advanced tab documentation][2] wiki page for more details)
+   - Set "Digital Ocean saved snapshot ID" to the one you copied
+1. Save and start the server from Gamocosm
+1. If all goes well, you can delete the old server on Gamocosm
+   - The reason you don't delete the old Gamocosm server right away is because if it had a saved snapshot (under the "Advanced" tab), Gamocosm assumes you want to delete that. So if that's the snapshot you wanted to recreate from, you would lose it before you got to restore it!
 
 ## Connection issues in the server log
 ### Examples
@@ -45,3 +52,4 @@ I'm trying to keep a list of problems encountered and how to fix them
 - I haven't found a way to "fix" the connectivity issues on Digital Ocean when creating/destroying multiple droplets in short succession besides waiting a few minutes and trying again (3-30 minutes, usually only a few minutes unless you've been creating/destroying *a lot* of servers recently)
 
 [1]: https://github.com/Gamocosm/Gamocosm/wiki/FTP-and-SSH
+[2]: https://github.com/Gamocosm/Gamocosm/wiki/Server-advanced-tab-documentation
