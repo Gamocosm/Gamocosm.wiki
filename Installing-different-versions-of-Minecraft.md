@@ -2,7 +2,7 @@ Gamocosm has a [repo of scripts][7] it uses to install some servers automaticall
 Because Gamocosm and Digital Ocean give you full access to your servers, running a different version of Minecraft is easy.
 You can install older versions of Minecraft, bleeding edge snapshots, mods, plugins, or completely custom servers!
 
-We recommend trying [MCServer][8], the performant C++ Minecraft server.
+We recommend trying [Cuberite][8], the performant C++ Minecraft server.
 
 ## Adding official support for new servers
 1. Submit a pull request for a script to install the server at the [gamocosm-minecraft-flavours][7] repository (you can read more about what the scripts should do there)
@@ -85,5 +85,5 @@ Gamocosm will run this shell script to start your server.
 [5]: http://www.minecraftforge.net/wiki/Installation/Universal
 [6]: http://www.glowstone.net
 [7]: https://github.com/Gamocosm/gamocosm-minecraft-flavours
-[8]: https://github.com/mc-server/MCServer
+[8]: https://github.com/cuberite/cuberite
 [9]: https://github.com/Gamocosm/Gamocosm/blob/master/config/minecraft_flavours.yml
