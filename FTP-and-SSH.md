@@ -9,6 +9,8 @@ SSH is a protocol that gives users remote shell access to a computer. Although M
 FTP is probably easier to use for people less familiar with servers and Linux, but arguably all server administrators should know how to SSH.
 It's easy to pick up if you're willing, and once you're good with it SSH can be much quicker (you have more control and flexibility)!
 
+**Note: Since SourceForge is badness now... you should probably stick to PuTTY and WinSCP on Windows and stick to the `ssh` and `scp` commands on OSX and Linux. **
+
 # Change your password!
 
 - SSH into your server
@@ -33,6 +35,7 @@ To use FTP, you first need an FTP client.
 We recommend [FileZilla][1], which is open source, free, and cross-platform.
 You can download FileZilla from it's website (the download link will take you to SourceForge).
 On Linux, Filezilla is usually available from the official repositories, and you can get it from your package manager (`(sudo) apt-get install filezilla` or `(sudo) yum install filezilla`).
+On Windows, there's also [WinSCP][5].
 
 ## FTP: Connecting
 
@@ -54,7 +57,10 @@ SSH is included on vanilla Unix/Linux systems.
 On OSX, open Terminal.app.
 On a Linux distro, open your terminal emulator (gnome-terminal, konsole, xterm, etc.).
 
-On Windows, you need to download an SSH client. We recommend [PuTTY][2]. Download "putty.exe" somewhere convenient, such as your Desktop.
+On Windows, you need to download an SSH client.
+We recommend [PuTTY][2].
+Download "putty.exe" somewhere convenient, such as your Desktop.
+There's also [WinSCP][5] if you just need an FTP/SFTP/SCP client (no SSH).
 
 ## SSH: Connecting
 
@@ -95,3 +101,4 @@ That is why SSH clients complain about the server having a different fingerprint
 [2]: http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html
 [3]: http://en.wikipedia.org/wiki/Vi
 [4]: http://en.wikipedia.org/wiki/Sed
+[5]: http://winscp.net
