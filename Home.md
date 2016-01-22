@@ -11,6 +11,7 @@ We are continually trying to improve the documentation/wiki, explain how everyth
 - [Server advanced tab documentation][7]
 - [Scripting the Minecraft Server Wrapper][8]
 - [Troubleshooting][9]
+- [Using Java 7][10]
 
 ## For developers
 Nothing yet :(
@@ -32,3 +33,4 @@ If there is anything missing, please submit an issue!
 [7]: https://github.com/Gamocosm/Gamocosm/wiki/Server-advanced-tab-documentation
 [8]: https://github.com/Gamocosm/Gamocosm/wiki/Scripting-the-Minecraft-Server-Wrapper
 [9]: https://github.com/Gamocosm/Gamocosm/wiki/Troubleshooting
+[10]: https://github.com/Gamocosm/Gamocosm/wiki/Using-Java-7
