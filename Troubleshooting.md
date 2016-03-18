@@ -25,6 +25,7 @@ You can safely delete the old Gamocosm server after everything is working.
     1. Stop the server
     1. Create a snapshot of the server (name doesn't matter)
   - If your server is not running, then you should have a snapshot; **Gamocosm only deletes snapshots after it has successfully started a server, or when you delete a server with a saved snapshot**
+1. Under the "Advanced" tab of your server, copy down the "MCSW key"
 1. If your server was running, delete it on Digital Ocean after you have the snapshot
 1. Go to the Gamocosm servers page, and scroll down to the "Digital Ocean" section
 1. Click "refresh cache", find the snapshot, and copy the ID
@@ -33,6 +34,7 @@ You can safely delete the old Gamocosm server after everything is working.
    - Set "SSH port" to be `4022` (or whatever you changed it to; `4022` is the default, see the [FTP and SSH][1] wiki page for more details)
    - Set "Setup stage" to be `5`, the finished value as of 2015 November 1 (see the [Server advanced tab documentation][2] wiki page for more details)
    - Set "Digital Ocean saved snapshot ID" to the one you copied
+   - Set "MCSW key" to the one you copied 
 1. Save and start the server from Gamocosm
 1. If all goes well, you can delete the old server on Gamocosm
    - The reason you don't delete the old Gamocosm server right away is because if it had a saved snapshot (under the "Advanced" tab), Gamocosm assumes you want to delete that. So if that's the snapshot you wanted to recreate from, you would lose it before you got to restore it!
