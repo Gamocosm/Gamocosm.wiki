@@ -33,5 +33,11 @@ Used when creating servers.
 ### digital_ocean_size_slug
 Used when creating servers.
 
+### mcsw_password
+Used for authentication with the Minecraft Server Wrapper.
+Gamocosm generates a password for each new server (saved in Gamocosm's database).
+On each actual server, this is saved in `/opt/gamocosm/mcsw-auth.txt`.
+You can view the contents while SSH-ed with `cat /opt/gamocosm/mcsw-auth.txt`, or you can download the file with SCP/FTP.
+
 [1]: https://github.com/Gamocosm/Gamocosm/wiki/Additional-Info-for-Server-Admins
 [2]: https://github.com/Gamocosm/Gamocosm/blob/master/app/workers/setup_server_worker.rb
