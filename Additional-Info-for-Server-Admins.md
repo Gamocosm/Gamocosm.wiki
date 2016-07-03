@@ -1,5 +1,5 @@
 ## Basic info
-Gamocosm creates droplets running 64 bit Fedora 22.
+Gamocosm creates droplets running 64 bit Fedora 24 (latest as of 2016 July 3).
 You can see everything Gamocosm does in [`app/workers/setup_server_worker.rb`][4].
 The directory `server_setup` in the project root contains additional resources used for setting up servers.
 As of 2015 October 27, it currently only contains zram scripts
