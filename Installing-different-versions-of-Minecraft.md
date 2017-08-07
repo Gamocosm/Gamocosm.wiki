@@ -63,17 +63,17 @@ First, you should read the installation instructions in the [Forge Wiki][5].
 - You can download and run the [Forge installer][4] on your local computer, and upload the files to the server, or SSH and run the installer there directly (`java -jar forge-<version>-installer.jar --installServer`. This creates the two files in the current directory. Make sure you rename `forge-<version>-universal.jar` to `minecraft_server-run.jar`)
 - Place mods in a `mods` folder (create it if it doesn't exist)
 
-### Non-jar servers, such as MCServer
+### Non-jar servers, such as Cuberite
 
 1. Delete the `minecraft_server-run.jar` file, so Gamocosm doesn't try to start it
 1. Create a shell script `minecraft_server-run.sh`
 1. Ensure it is executable (`chmod u+x minecraft_server-run.sh`)
 
-For example, for [MCServer][8], Gamocosm's [setup script][7] creates a file like this:
+For example, for [Cuberite][8], Gamocosm's [setup script][7] creates a file like this:
 
 ```
 #!/bin/bash
-./MCServer
+./Cuberite
 ```
 
 Gamocosm will run this shell script to start your server.
