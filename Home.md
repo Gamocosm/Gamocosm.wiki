@@ -5,6 +5,7 @@ We are continually trying to improve the documentation/wiki, explain how everyth
 
 ## For users
 
+- [Security and Privacy][11]
 - [FTP and SSH][1]
 - [Installing different versions of Minecraft][2] (mods, plugins, custom servers, etc.)
 - [Additional info for server admins][3]
@@ -34,3 +35,4 @@ If there is anything missing, please submit an issue!
 [8]: https://github.com/Gamocosm/Gamocosm/wiki/Scripting-the-Minecraft-Server-Wrapper
 [9]: https://github.com/Gamocosm/Gamocosm/wiki/Troubleshooting
 [10]: https://github.com/Gamocosm/Gamocosm/wiki/Using-Java-7
+[11]: https://github.com/Gamocosm/Gamocosm/wiki/Security-and-Privacy
