@@ -15,6 +15,8 @@ As of 2018 February 12, Gamocosm runs behind [Cloudflare][11], a popular front e
 Your connection first goes to Cloudflare through encrypted HTTPS, but the connection between Cloudflare and Gamocosm is through unencrypted HTTPS.
 During original development and deployment, there were no cheap/good ways to obtain SSL certificates.
 Now that [Let's Encrypt][12] is up and running, I will be adding HTTPS to the Gamocosm server soon (tm).
+The reason this hasn't been done sooner is that I may have to temporarily redirect Gamocosm's DNS (Gamocosm would be inaccessible) for Let's Encrypt verification.
+Even though Gamocosm usage is low and it'd probably go unnoticed, I want to learn/make sure I do it properly, and have been procrastinating it.
 
 #### Consequences
 If someone spied on your (wifi) network (not unrealistic), they would not be able to decipher the HTTPS encrypted communication.
@@ -27,7 +29,7 @@ This is based on the principle "don't roll your own crypto" ([Stack Exchange][4]
 a well maintained and widely scrutinized library will certainly do things better (more securely) than me.
 
 #### Passwords
-Devise uses the [bcrypt][6] gem (see `[encryptor.rb][7]`) to hash passwords.
+Devise uses the [bcrypt][6] gem (see Devise's [`lib/devise/encryptor.rb`][7]) to hash passwords.
 Note that hashing is different from encrypting, and hashing is the proper way to "store" passwords ([Stack Exchange][8]).
 Bcrypt is 1 of the 2 main/"proper" (read: reviewed and recommended by security experts) password hashing algorithms (the other being PBKDF2), and you can read more about it on [this Stack Exchange question][9].
 
@@ -51,7 +53,7 @@ Devise additionally stores:
 - created at
 - last changed at
 
-Gamocosm does not do anything with these outside of Devise' functionality (e.g. resetting passwords).
+Gamocosm does not do anything with these outside of Devise's functionality (e.g. resetting passwords).
 Gamocosm additionally stores your Digital Ocean API key, which it uses to create/manage servers on your account.
 
 #### Consequences
