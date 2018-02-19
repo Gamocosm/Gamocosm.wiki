@@ -14,6 +14,8 @@ You should not have to change anything, but if somehow you are unable to SSH/FTP
 See the [Additional Info for Server Admins][1] page on how to check open ports and open them.
 
 ## Checking the SSH daemon
+**Note**: also see the **Troubleshooting** section in [FTP and SSH][2] for other possible errors.
+
 Open the config file at `/etc/sshd/config`.
 Unfortunately (via the Digital Ocean web console), you will have to use an editor such as `vim`, `emacs`, or `nano` (e.g. `(sudo) nano /etc/sshd/config`).
 See [Additional Info for Server Admins][1] for more details on Linux configuration.
@@ -30,3 +32,4 @@ Here are relevant settings to look for:
 See [Additional Info for Server Admins][1].
 
 [1]: https://github.com/Gamocosm/Gamocosm/wiki/Additional-Info-for-Server-Admins
+[2]: https://github.com/Gamocosm/Gamocosm/wiki/FTP-and-SSH
