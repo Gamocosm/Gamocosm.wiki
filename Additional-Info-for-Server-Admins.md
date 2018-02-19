@@ -1,8 +1,8 @@
 ## Basic info
-Gamocosm creates droplets running 64 bit Fedora 24 (latest as of 2016 July 3).
+Gamocosm creates droplets running 64 bit Fedora 27 (latest as of 2018 Feb 19).
 You can see everything Gamocosm does in [`app/workers/setup_server_worker.rb`][4].
 The directory `server_setup` in the project root contains additional resources used for setting up servers.
-As of 2015 October 27, it currently only contains zram scripts
+As of 2018 Feb 19, it currently only contains zram scripts
 
 ## Opening ports
 `firewalld` sits on top of `iptables` and provides a dynamically managed firewall.
@@ -25,8 +25,17 @@ When you add `--permanent`, it does not affect the runtime firewall.
 The changes will take affect after rebooting.
 Usually, when adding ports you want to run the command once with and once without `--permanent`, to make the changes immediate and persistent.
 
-You can check that a port is open/accessible from the "outside" by doing `telnet <IP> <port>` from your local computer or another server.
-You should see either "Connection refused", "No route to host", or if it works something like:
+### Example
+```
+firewall-cmd --add-port=9010/tcp
+firewall-cmd --permanent --add-port=9010/tcp
+```
+
+Source: [Fedora wiki][3]
+
+### Checking that your ports are open/accessible
+Check that a port is open/accessible from the "outside" by doing `telnet <IP> <port>` from your local computer or another server.
+You should see "Connection refused", "No route to host", or if it works something like:
 
 ```
 Trying 1.2.3.4...
@@ -37,14 +46,6 @@ SSH-2.0-OpenSSH_7.5
 
 You can do this for any port you have a service listening on (the last line would only show for the SSH service/port).
 To quit, hit `Ctrl` + `]` which should bring you to a `telnet >` prompt, and then you can type `quit` and hit enter/return (mashing control-c and enter will usually work too).
-
-Example
-```
-firewall-cmd --add-port=9010/tcp
-firewall-cmd --permanent --add-port=9010/tcp
-```
-
-Source: [Fedora wiki][3]
 
 ## Tmux
 Tmux is a terminal multiplexer.
