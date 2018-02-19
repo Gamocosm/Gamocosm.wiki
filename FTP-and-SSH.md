@@ -5,6 +5,8 @@ This is useful for uploading Minecraft server jars, Bukkit plugins, Forge mods, 
 # What is SSH?
 SSH is a protocol that gives users remote shell access to a computer. Although Minecraft servers typically don't require SSH access, it is a very useful tool for system administrators.
 
+**Note**: there are troubleshooting tips below.
+
 # Do I use FTP or SSH?
 FTP is probably easier to use for people less familiar with servers and Linux, but arguably all server administrators should know how to SSH.
 It's easy to pick up if you're willing, and once you're good with it SSH can be much quicker (you have more control and flexibility)!
@@ -89,6 +91,27 @@ You don't have to download files, edit them locally, and upload them, which is o
 
 Windows users: there is a SCP client for Windows by the same person who made PuTTY, but it does the same thing as FTP - upload and download files.
 
+## Troubleshooting
+SSH is the typical way to access Linux servers, so it's kinda a chicken or egg problem if you can't SSH.
+Fortunately, with Digital Ocean you can still access your server without SSH, see [Regaining Server Access][6], which lets you access a web console/shell.
+Unfortunately, you may have to learn how to use a terminal text editor such as `vi/vim`, `emacs`, or `nano`.
+
+### Bad file permissions
+Do `ls -la ~/.ssh`:
+
+- `.` (first entry, stands for the current folder (`~/.ssh`): Should be `drwx------` (700)
+- `authorized_keys`: public keys that are allowed to connect: Should be `-rw-r--r--` (644) or less (more restrictive)
+- `id_rsa` (private key file, if you made one on your server):  Should be `-rw-------` (600)
+- `id_rsa.pub` (public key file corresponding to your private key): Should be `-rw-r--r--` (644) or less
+- `known_hosts` (SSH server fingerprints you've connected to from your server): Should be `-rw-r--r--` or less
+
+### SSH daemon config
+See [Regaining Server Access][6].
+
+You can set them by `chmod <number> <file/folder>`.
+If the first two permissions are incorrect you will not be able to SSH into a server.
+If the private or public key files are incorrect you will not be able to SSH from your server using those keys.
+
 ## About SSH Fingerprints
 SSH uses public and private key cryptography for secure data communication.
 A fingerprint is a short sequence of bytes used to verify a longer public key.
@@ -102,3 +125,4 @@ That is why SSH clients complain about the server having a different fingerprint
 [3]: http://en.wikipedia.org/wiki/Vi
 [4]: http://en.wikipedia.org/wiki/Sed
 [5]: http://winscp.net
+[6]: https://github.com/Gamocosm/Gamocosm/wiki/Regaining-Server-Access
