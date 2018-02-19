@@ -13,6 +13,7 @@ We are continually trying to improve the documentation/wiki, explain how everyth
 - [Scripting the Minecraft Server Wrapper][8]
 - [Troubleshooting][9]
 - [Using Java 7][10]
+- [Regaining Server Access][12]
 
 ## For developers
 Nothing yet :(
@@ -36,3 +37,4 @@ If there is anything missing, please submit an issue!
 [9]: https://github.com/Gamocosm/Gamocosm/wiki/Troubleshooting
 [10]: https://github.com/Gamocosm/Gamocosm/wiki/Using-Java-7
 [11]: https://github.com/Gamocosm/Gamocosm/wiki/Security-and-Privacy
+[12]: https://github.com/Gamocosm/Gamocosm/wiki/Regaining-Server-Access
