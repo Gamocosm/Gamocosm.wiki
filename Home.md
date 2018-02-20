@@ -17,14 +17,9 @@ We are continually trying to improve the documentation/wiki, explain how everyth
 
 ## For developers
 Nothing yet :(
-The README and rest of the wiki should explain most of everything you need to know.
+The README and wiki are actually incredibly detailed and are (best effort) kept up to date.
+They should already explain more than you care to know.
 If there is anything missing, please submit an issue!
-
-## Out of date
-
-- [Roadmap][4]
-- [Server wrapper development workflow][5]
-- [Server wrapper API][6]
 
 [1]: https://github.com/Gamocosm/Gamocosm/wiki/FTP-and-SSH
 [2]: https://github.com/Gamocosm/Gamocosm/wiki/Installing-different-versions-of-Minecraft
