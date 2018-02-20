@@ -78,6 +78,14 @@ For example, for [Cuberite][8], Gamocosm's [setup script][7] creates a file like
 
 Gamocosm will run this shell script to start your server.
 
+## Autoshutdown
+Gamocosm uses the [Query][10] protocol to ping servers for autoshutdown (checking for 0 players).
+You can see the code at [`app/models/minecraft/querier.rb`][11].
+Currently, Gamocosm is fixed at port 25565; you can see [`setup_server_worker.rb`][12] opens the firewall port 25565 to UDP (and TCP for the [Server List Ping protocol][13], just in case for the future).
+
+If you set up your own server, note that the query protocol is disabled by default and you will to set `enable-query=true` in [`server.properties`][15] on your server.
+See [Gamocosm's vanilla setup script][14] for reference.
+
 [1]: How-to-FTP
 [2]: How-to-SSH
 [3]: https://github.com/Gamocosm/minecraft-server_wrapper
@@ -87,3 +95,9 @@ Gamocosm will run this shell script to start your server.
 [7]: https://github.com/Gamocosm/gamocosm-minecraft-flavours
 [8]: https://github.com/cuberite/cuberite
 [9]: https://github.com/Gamocosm/Gamocosm/blob/master/config/minecraft_flavours.yml
+[10]: http://wiki.vg/Query
+[11]: https://github.com/Gamocosm/Gamocosm/blob/master/app/models/minecraft/querier.rb
+[12]: https://github.com/Gamocosm/Gamocosm/blob/master/app/workers/setup_server_worker.rb
+[13]: http://wiki.vg/Server_List_Ping
+[14]: https://github.com/Gamocosm/gamocosm-minecraft-flavours/blob/master/vanilla.sh
+[15]: https://minecraft.gamepedia.com/Server.properties
