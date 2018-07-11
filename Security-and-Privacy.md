@@ -1,27 +1,25 @@
 Gamocosm is free software - both as in free beer and also as in [free **speech**][1].
 This means Gamocosm [respects users' freedom and community][2].
-I am a strong believer (and I'd say supporter) of free software and since I began developing Gamocosm in 2014, I've tried to make Gamocosm a "totally legit project".
+I am a strong believer of free software, and since I began developing Gamocosm in 2014, I've tried to make Gamocosm a "totally legit project" - a project of **principle**.
 
-Gamocosm is a project of **principle**.
 We may have had plenty of bad stumbles, but Gamocosm, its development, and I are **genuine**.
 I think I've done a fair job of documenting everything I could think of that people would want to know,
 including things such as "how to run your own Gamocosm server" in great detail even though probably no-one has ever bothered with it.
-Arguably, this page should have been written long ago, but honestly it just never came to mind as I strictly avoided anything remotely "questionable" or "unfree".
+Arguably, this page should have been written long ago, but honestly it just never came to mind as I strictly avoided anything remotely "unfree".
 Regardless, it has come to my mind now and another important topic to be informative about.
 
 ## Privacy
 ### HTTPS
-As of 2018 February 12, Gamocosm runs behind [Cloudflare][11], a popular front end service.
+As of 2018 February 12, Gamocosm runs behind [Cloudflare][11], a front end service used by many websites.
+Your connection is encrypted by HTTPS from your computer to Cloudflare's servers, and from Cloudflare to Gamocosm's servers.
+Prior to 2018 July 11, unfortunately the connection between Cloudflare and Gamocosm used unencrypted HTTP, as during original development and deployment, obtaining a valid SSL certificate was relatively troublesome.
+Now that [Let's Encrypt][12] is a thing, I have (albeit lately) added full HTTPS support.
 Your connection first goes to Cloudflare through encrypted HTTPS, but the connection between Cloudflare and Gamocosm is through unencrypted HTTPS.
-During original development and deployment, there were no cheap/good ways to obtain SSL certificates.
-Now that [Let's Encrypt][12] is up and running, I will be adding HTTPS to the Gamocosm server soon (tm).
-The reason this hasn't been done sooner is that I may have to temporarily redirect Gamocosm's DNS (Gamocosm would be inaccessible) for Let's Encrypt verification.
-Even though Gamocosm usage is low and it'd probably go unnoticed, I want to learn/make sure I do it properly, and have been procrastinating it.
 
 #### Consequences
-If someone spied on your (wifi) network (not unrealistic), they would not be able to decipher the HTTPS encrypted communication.
-If someone managed to spy on Cloudflare's connection with Gamocosm (I am not sure how feasible this is) they would be able to see all the plain data communicated to Gamocosm, such as your password when logging in.
-With HTTPS on Gamocosm's server enabled, this will nolonger be possible; all communication from your end to Gamocosm's server will be encrypted.
+There is no way to spy on the contents of the data you communicate with Gamocosm while it is in transit.
+For example, someone spying on your (wifi) network (not unrealistic) would not be able to obtain your password.
+However, HTTPS doesn't protect Gamocosm servers from being hacked (there are other measures involved).
 
 ### User data
 Gamocosm uses the very popular [Devise][3] gem for user management (registrations, saving to the database).
@@ -88,6 +86,6 @@ With database access, they would also know your email and other Devise data such
 [8]: http://security.blogoverflow.com/2011/11/why-passwords-should-be-hashed/
 [9]: https://security.stackexchange.com/questions/4781/do-any-security-experts-recommend-bcrypt-for-password-storage
 [10]: https://en.wikipedia.org/wiki/Salt_(cryptography)
-[11]: https://www.cloudflare.com/
+[11]: https://en.wikipedia.org/wiki/Cloudflare
 [12]: https://letsencrypt.org/
 [13]: https://developers.digitalocean.com/documentation/v2/#password-reset-a-droplet
