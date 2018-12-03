@@ -4,6 +4,9 @@ You can see everything Gamocosm does in [`app/workers/setup_server_worker.rb`][4
 The directory `server_setup` in the project root contains additional resources used for setting up servers.
 As of 2018 Feb 19, it currently only contains zram scripts
 
+## What happens to my data when the server is offline?
+It's stored as a snapshot in your Digital Ocean dashboard, which is free to store and restore.
+
 ## Opening ports
 `firewalld` sits on top of `iptables` and provides a dynamically managed firewall.
 Many people (myself included) are familiar with `iptables`, but after quickly getting used to it, I find it much easier to use, for experienced and new techies alike.
