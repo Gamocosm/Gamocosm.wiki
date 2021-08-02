@@ -33,11 +33,27 @@ Used when creating servers.
 ### digital_ocean_size_slug
 Used when creating servers.
 
-### mcsw_password
+### mcsw_key
 Used for authentication with the Minecraft Server Wrapper.
 Gamocosm generates a password for each new server (saved in Gamocosm's database).
 On each actual server, this is saved in `/opt/gamocosm/mcsw-auth.txt`.
 You can view the contents while SSH-ed with `cat /opt/gamocosm/mcsw-auth.txt`, or you can download the file with SCP/FTP.
 
+### api_key
+Used for the [Gamocosm API][3].
+
+### preserve_snapshot
+By default, `preserve_snapshot` is false.
+When `preserve_snapshot` is false, **stopping** a Gamocosm server involves stopping the Minecraft server process, shutting down the Digital Ocean server, snapshotting the Digital Ocean server, retrieving the new snapshot ID, destroying the old snapshot, and destroying the Digital Ocean server.
+If any step up to and including "retrieving the new snapshot ID" fails, the process should abort (i.e. at least one of the active server or up-to-date snapshot should exist at any time).
+In addition, **deleting** a server will also delete the saved snapshot.
+
+When `preserve_snapshot` is true, **stopping** a Gamocosm server will **immediately destroy** the active Digital Ocean server.
+The next time a server is created, it will be restored from the last saved snapshot ID.
+If there is no saved snapshot ID (i.e. a new Gamocosm server that has never been stopped before), it will be created brand new.
+This behaviour may be unintuitive, but can be useful for running ephemeral "mini-game" servers where you want to start over from a saved snapshot.
+In addition, **deleting** a server will **not** delete the saved snapshot.
+
 [1]: https://github.com/Gamocosm/Gamocosm/wiki/Additional-Info-for-Server-Admins
 [2]: https://github.com/Gamocosm/Gamocosm/blob/master/app/workers/setup_server_worker.rb
+[3]: https://github.com/Gamocosm/Gamocosm/issues/98
