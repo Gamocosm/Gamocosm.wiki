@@ -53,5 +53,22 @@ You can safely delete the old Gamocosm server after everything is working.
 ### Solution
 - I haven't found a way to "fix" the connectivity issues on Digital Ocean when creating/destroying multiple droplets in short succession besides waiting a few minutes and trying again (3-30 minutes, usually only a few minutes unless you've been creating/destroying *a lot* of servers recently)
 
+## Updating Fedora
+To update Fedora, follow the instructions [here][3].
+
+### Examples
+- Minecraft does not start after updating Fedora
+
+### Notes
+- If the version of Python changes, packages previously installed with `pip` are out of date and unused
+
+### Confirmation
+- `Failed Units: 1` followed by `mcsw.service` when logging in via SSH
+
+### Solution
+- SSH and run `pip3 install --user flask`
+- alternatively, fully stop and start the server with Gamocosm (reboot is not sufficient)
+
 [1]: https://github.com/Gamocosm/Gamocosm/wiki/FTP-and-SSH
 [2]: https://github.com/Gamocosm/Gamocosm/wiki/Server-advanced-tab-documentation
+[3]: https://docs.fedoraproject.org/en-US/quick-docs/dnf-system-upgrade/
