@@ -15,13 +15,10 @@ We are continually trying to improve the documentation/wiki, explain how everyth
 - [Using Java 7][10]
 - [Regaining Server Access][12]
 - [Web Console][13]
-- [Running Gamocosm in Containers][14]
 
 ## For developers
-Nothing yet :(
-The README and wiki are actually incredibly detailed and are (best effort) kept up to date.
-They should already explain more than you care to know.
-If there is anything missing, please submit an issue!
+
+- [Running Gamocosm in Containers][14]
 
 [1]: https://github.com/Gamocosm/Gamocosm/wiki/FTP-and-SSH
 [2]: https://github.com/Gamocosm/Gamocosm/wiki/Installing-different-versions-of-Minecraft
