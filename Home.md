@@ -15,7 +15,7 @@ We are continually trying to improve the documentation/wiki, explain how everyth
 - [Using Java 7][10]
 - [Regaining Server Access][12]
 - [Web Console][13]
-- [Containerization][14]
+- [Running Gamocosm in Containers][14]
 
 ## For developers
 Nothing yet :(
@@ -36,4 +36,4 @@ If there is anything missing, please submit an issue!
 [11]: https://github.com/Gamocosm/Gamocosm/wiki/Security-and-Privacy
 [12]: https://github.com/Gamocosm/Gamocosm/wiki/Regaining-Server-Access
 [13]: https://github.com/Gamocosm/Gamocosm/wiki/Web-Console
-[14]: https://github.com/Gamocosm/Gamocosm/wiki/Containerization
+[14]: https://github.com/Gamocosm/Gamocosm/wiki/Running-Gamocosm-in-Containers
