@@ -23,7 +23,10 @@ You should be able to access Cockpit in your browser using using either your dom
 
 # Digital Ocean Console
 [Digital Ocean's control panel][3] also has a console.
-Similarly, log in using your [SSH/FTP][2] credentials (under the "SSH and FTP" tab of your server in Gamocosm).
+Actually, it has two consoles; the "default" console which is based on SSH (it manages keys for you),
+and the "recovery" console (in the "Access" tab - not to be confused with the "Recovery" tab), which is more like emulating a physical console.
+With the default/primary console, you will be signed in as the root user, which can be convenient.
+With the recovery console, log in using your [SSH/FTP] credentials (under the "SSH and FTP" tab of your server in Gamocosm).
 Unlike Cockpit, it is only a console/terminal; it doesn't have a nice GUI for other statuses of your server.
 
 [1]: https://cockpit-project.org/
