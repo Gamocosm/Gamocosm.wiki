@@ -12,14 +12,18 @@ To install Cockpit on an older server, [SSH][2] into it, and run the following c
 
 ```
 sudo dnf install cockpit
-sudo systemctl enable cockpit.socket
+
+# Start cockpit and open the port for right now.
 sudo systemctl start cockpit.socket
 sudo firewall-cmd --add-service=cockpit
+
+# Start cockpit and open the port on subsequent boots.
+sudo systemctl enable cockpit.socket
 sudo firewall-cmd --add-service=cockpit --permanent
 ```
 
 That's it!
-You should be able to access Cockpit in your browser using using either your domain/URL (e.g. `https://abcdefgh.gamocosm.com:9090`) or IP address (e.g. `https://1.2.3.4:9090`).
+You should be able to access Cockpit in your browser using your domain/URL (e.g. `https://abcdefgh.users.gamocosm.com:9090`) or IP address (e.g. `https://1.2.3.4:9090`).
 
 # Digital Ocean Console
 [Digital Ocean's control panel][3] also has a console.
