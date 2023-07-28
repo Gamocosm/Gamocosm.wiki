@@ -16,16 +16,16 @@ See the [Additional Info for Server Admins][1] page on how to check open ports a
 ## Checking the SSH daemon
 **Note**: also see the **Troubleshooting** section in [FTP and SSH][2] for other possible errors.
 
-Open the config file at `/etc/sshd/config`.
-Unfortunately (via the Digital Ocean web console), you will have to use an editor such as `vim`, `emacs`, or `nano` (e.g. `(sudo) nano /etc/sshd/config`).
+Open the config file at `/etc/ssh/sshd_config`.
+Unfortunately (via the Digital Ocean web console), you will have to use an editor such as `vim`, `emacs`, or `nano` (e.g. `(sudo) nano /etc/ssh/sshd_config`).
 See [Additional Info for Server Admins][1] for more details on Linux configuration.
 
 Here are relevant settings to look for:
 
 - `Port <number>` (default 4022 from Gamocosm, normally commented out (i.e. 22))
-  - verify this is open as above
+	- verify this is open as above
 - `PasswordAuthentication <yes/no>` (default yes from Gamocosm, normally no)
-  - if `no`, you must add your SSH public key to `~/.ssh/authorized_keys` (and ensure the correct permissions); Linux will not let you SSH in with a password
+	- if `no`, you must add your SSH public key to `~/.ssh/authorized_keys` (and ensure the correct permissions); Linux will not let you SSH in with a password
 - `ListenAddress <IP>` (default commented out, listens on all interfaces (`0.0.0.0`), unmodified by Gamocosm)
 
 ## Secure practices
