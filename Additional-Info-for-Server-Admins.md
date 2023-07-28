@@ -108,7 +108,7 @@ Source: [ArchLinux wiki][2]
 [4]: https://github.com/Gamocosm/Gamocosm/blob/master/app/workers/setup_server_worker.rb
 [5]: https://github.com/Gamocosm/minecraft-server_wrapper
 [6]: http://security.stackexchange.com/questions/32308/should-i-change-the-default-ssh-port-on-linux-servers
-[7]: https://github.com/Gamocosm/Gamocosm/wiki/Server-advanced-tab-documentation
+[7]: https://github.com/Gamocosm/Gamocosm/wiki/Server-Advanced-Tab-Documentation
 [8]: http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/Documentation/blockdev/zram.txt
 [9]: https://wiki.archlinux.org/index.php/Maximizing_performance#Zram_or_zswap
 [10]: https://wiki.archlinux.org/index.php/Systemd_FAQ#How_can_I_make_a_script_start_during_the_boot_process.3F

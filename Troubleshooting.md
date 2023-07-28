@@ -34,7 +34,7 @@ You can safely delete the old Gamocosm server after everything is working.
    - Set "SSH port" to be `4022` (or whatever you changed it to; `4022` is the default, see the [FTP and SSH][1] wiki page for more details)
    - Set "Setup stage" to be `5`, the finished value as of 2015 November 1 (see the [Server advanced tab documentation][2] wiki page for more details)
    - Set "Digital Ocean saved snapshot ID" to the one you copied
-   - Set "MCSW key" to the one you copied 
+   - Set "MCSW key" to the one you copied
 1. Save and start the server from Gamocosm
 1. If all goes well, you can delete the old server on Gamocosm
    - The reason you don't delete the old Gamocosm server right away is because if it had a saved snapshot (under the "Advanced" tab), Gamocosm assumes you want to delete that. So if that's the snapshot you wanted to recreate from, you would lose it before you got to restore it!
@@ -70,5 +70,5 @@ To update Fedora, follow the instructions [here][3].
 - alternatively, fully stop and start the server with Gamocosm (reboot is not sufficient)
 
 [1]: https://github.com/Gamocosm/Gamocosm/wiki/FTP-and-SSH
-[2]: https://github.com/Gamocosm/Gamocosm/wiki/Server-advanced-tab-documentation
+[2]: https://github.com/Gamocosm/Gamocosm/wiki/Server-Advanced-Tab-Documentation
 [3]: https://docs.fedoraproject.org/en-US/quick-docs/dnf-system-upgrade/
